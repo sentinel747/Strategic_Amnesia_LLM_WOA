@@ -1,0 +1,6 @@
+{
+    "api_key": "GPT_API_KEY",
+    "default_base_url": "https://api.openai.com/v1",
+    "default_language": "en",
+    "log_directory": "logs/"
+}

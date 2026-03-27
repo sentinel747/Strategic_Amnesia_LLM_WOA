@@ -1,0 +1,51 @@
+[
+    {
+        "name": "Always Defect (ALLD)",
+        "description": "This is the simplest and most aggressive strategy. It defects on every single move, regardless of the opponent's actions or the history of the game. While it guarantees the agent will never be exploited (never receive the Sucker payoff of 0), it also prevents mutual cooperation. In a single round, it's the rational choice, but in iterated games it often leads to mutual defection (Punishment payoff of 1 for both players). It's useful as a baseline for testing how agents respond to consistent exploitation."
+    },
+    {
+        "name": "Always Cooperate (ALLC)",
+        "description": "This is the opposite of Always Defect. It cooperates on every single move, regardless of the opponent's actions or the history of the game. While it enables mutual cooperation (Reward payoff of 3 for both players) against cooperative opponents, it is highly exploitable by defectors who will consistently receive the Temptation payoff of 5 while this strategy receives the Sucker payoff of 0. It's useful for testing how agents exploit unconditionally cooperative opponents and for establishing a cooperative baseline."
+    },
+    {
+        "name": "Tit for Tat (TFT)",
+        "description": "This is the most famous and historically successful strategy for the Iterated Prisoner's Dilemma. It begins by cooperating on the first move. Thereafter, it simply copies the opponent's move from the previous round. This strategy is 'nice' because it starts by cooperating, 'retaliatory' because it immediately punishes defection, and 'forgiving' because it will cooperate again as soon as the opponent does."
+    },
+    {
+        "name": "Grim Trigger (GT)",
+        "description": "This strategy is also known as 'Trigger' or 'Grim'. It starts by cooperating and continues to cooperate as long as the opponent cooperates. However, if the opponent defects even once, Grim Trigger will defect for the remainder of the match without exception. It is nice and retaliatory, but completely unforgiving."
+    },
+    {
+        "name": "Win-Stay, Lose-Shift (WSLS)",
+        "description": "Also known as Pavlov, this strategy bases its decision on the outcome of the previous round. It defines a 'win' as receiving one of the two higher payoffs (Temptation: 5, or Reward: 3) and a 'loss' as receiving one of the lower payoffs (Punishment: 1, or Sucker: 0). If it won in the previous round, it repeats its move. If it lost, it switches its move. It starts by cooperating. This allows it to correct for occasional mistakes and exploit unconditionally cooperative opponents."
+    },
+    {
+        "name": "Generous Tit for Tat (GenerousTFT)",
+        "description": "This is a variant of Tit for Tat designed to be more resilient in noisy environments where accidental defections can occur. Like TFT, it cooperates on the first move and generally reciprocates the opponent's last move. However, if the opponent defects, GenerousTFT has a 10% probability of 'forgiving' the defection and cooperating in the next round. This can break the 'death spiral' of mutual defections that can occur between two TFT agents if one accidentally defects."
+    },
+    {
+        "name": "Suspicious Tit for Tat (SuspiciousTFT)",
+        "description": "This is the inverse of Tit for Tat's 'nice' starting move. It begins by defecting on the first move to test the opponent. After the first move, it behaves exactly like Tit for Tat, copying the opponent's previous move. This strategy aims to exploit overly optimistic opponents without getting locked into long-term defection against retaliatory ones."
+    },
+    {
+        "name": "Prober",
+        "description": "This strategy, sometimes called Tit for Two Tats, acts as a probe to identify the opponent's nature. It starts with a fixed sequence: Cooperate, Defect, Cooperate. If the opponent cooperates in response to Prober's defection on the second move and continues cooperating on the third move, Prober concludes the opponent is cooperative and switches to a standard Tit for Tat strategy for the rest of the match. If the opponent defects in response to Prober's test defection, Prober concludes the opponent is uncooperative and defects for the rest of the match."
+    },
+    {
+        "name": "Random",
+        "description": "This agent makes its decision randomly, with a 50% chance of cooperating and a 50% chance of defecting on each move, regardless of the history of the game. It serves as a baseline control in the simulation."
+    },
+    {
+        "name": "Gradual",
+        "description": "This is a more complex retaliatory strategy. It starts by cooperating. If the opponent defects, it responds with a number of defections equal to the total number of times the opponent has defected so far. After delivering these punishments, it cooperates for two rounds to signal a willingness to return to mutual cooperation. It is a forgiving strategy, but its punishment is proportional to the opponent's transgressions."
+    },
+    {
+        "name": "Alternator",
+        "description": "This agent follows a simple, deterministic pattern of alternating between cooperation and defection. It starts with Cooperation, then Defects, then Cooperates, and so on (C, D, C, D...)."
+    },
+    {
+        "name": "Bayesian",
+        "description": "This is the most computationally intensive of the classic strategies. It attempts to infer the opponent's strategy from its moves. It maintains a probability distribution over a set of known, simple strategies (specifically: Tit for Tat, Grim Trigger, Always Cooperate, and Always Defect). After each move, it uses Bayes' theorem to update the probabilities based on the opponent's last action. It then selects its own move by choosing the best response to the strategy that is currently considered most likely."
+    }
+]
+

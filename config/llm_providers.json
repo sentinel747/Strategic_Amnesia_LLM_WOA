@@ -1,0 +1,109 @@
+{
+  "gpt": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "GPT_API_KEY",
+    "provider_type": "openai",
+    "available_models": [
+      "gpt-4o-mini",
+      "o1",
+      "gpt-5-mini",
+      "o3-mini",
+      "o4-mini",
+      "gpt-4.1-mini"
+    ],
+    "extra_body": {
+      "top_k": 20,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "free_tier_models": []
+  },
+  "gpu_farm": {
+    "base_url": "http://193.222.104.68:3000/api/v1",
+    "api_key_env": "GPU_FARM_KEY",
+    "provider_type": "openai",
+    "available_models": [
+      "gpt-oss:120b"
+    ],
+    "extra_body": {
+      "top_k": 20,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "free_tier_models": []
+  },
+  "gpu_farm2": {
+    "base_url": "http://193.222.104.68:8000/v1",
+    "api_key_env": "GPU_FARM_KEY2",
+    "provider_type": "openai",
+    "disable_extra_body": true,
+    "strip_thinking_tags": true,
+    "enforce_tag_only_output": true,
+    "available_models": [
+      "Qwen/Qwen3.5-9B"
+    ],
+    "extra_body": {
+      "top_k": 20,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "free_tier_models": []
+  },
+  "gemini": {
+    "api_key_env": "GEMINI_API_KEY",
+    "provider_type": "google",
+    "available_models": [
+      "gemini-3-flash-preview",
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "extra_body": {
+      "top_k": 20,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "free_tier_models": []
+  },
+  "claude": {
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "provider_type": "anthropic",
+    "available_models": [
+      "claude-sonnet-4-6",
+      "claude-sonnet-4-0",
+      "claude-haiku-3-5",
+      "claude-haiku-4-5"
+    ],
+    "extra_body": {
+      "top_k": 20,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "free_tier_models": []
+  },
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "api_key_env": "OLLAMA",
+    "provider_type": "ollama",
+    "strip_thinking_tags": true,
+    "enforce_tag_only_output": true,
+    "available_models": [
+      "minimax-m2.5:cloud",
+      "glm-5:cloud",
+      "llama3.2:1b",
+      "gemma3:1b",
+      "deepseek-r1:1.5b"
+    ],
+    "extra_body": {
+      "top_k": 20,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "free_tier_models": []
+  }
+}

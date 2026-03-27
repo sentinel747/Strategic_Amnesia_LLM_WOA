@@ -1,0 +1,29 @@
+# === 1. PREPARAZIONE DEL LAVORO (CREAZIONE BRANCH) ===
+# Prima di fare grandi cambiamenti, crea sempre un ramo isolato
+git checkout -b refactoring-importante-idea5
+
+# === 2. VERIFICA DELLO STATO ===
+# Per vedere in quale branch ti trovi e quali file hai modificato
+git branch        # Mostra la lista dei rami (l'asterisco indica quello attuale)
+git status        # Mostra i file modificati (non ancora salvati nel commit)
+
+# === 3. SALVATAGGIO DEI CAMBIAMENTI (COMMIT) ===
+# Dopo che l'Agent ha finito e hai cliccato "Accept" su Cursor, salva nel database locale
+git add .         # Prepara tutti i file modificati per il salvataggio
+git commit -m "Descrizione del cambiamento" # Crea un punto di ripristino definitivo
+
+# === 4. CONSOLIDAMENTO (MERGE) ===
+# Quando il lavoro nel branch è finito e testato, portalo nel ramo principale
+git checkout main # Torna al ramo principale (o 'master' a seconda del progetto)
+git merge refactoring-importante-idea5 # Unisce i cambiamenti fatti nel branch
+
+# === 5. PULIZIA FINALE ===
+# Elimina il branch di lavoro dopo che il merge è andato a buon fine
+git branch -d refactoring-importante-idea5
+
+# === 6. COMANDI EXTRA UTILI ===
+# Se vuoi annullare le modifiche locali non ancora committate (attenzione!)
+# git checkout -- nome_file.py
+
+# Per vedere la cronologia dei tuoi salvataggi
+git log --oneline --graph --all

@@ -1,0 +1,8 @@
+[theme]
+base="light"
+primaryColor="#2563EB"        # blue-600
+backgroundColor="#0B1120"     # slate-950
+secondaryBackgroundColor="#020617"  # slate-950 slightly darker for contrast
+textColor="#E5E7EB"           # gray-200
+font="sans serif"
+
